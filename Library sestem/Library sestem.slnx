@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Library sestem.vcxproj" Id="cd68a00a-2abd-482c-bf91-7849deaeae8d" />
+</Solution>
