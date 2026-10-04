@@ -1,6 +1,7 @@
 #include "Book.h"
 #include <iostream>
 using namespace std;
+
 Book::Book()
 {
 	m_title = "";
@@ -8,19 +9,28 @@ Book::Book()
 	m_publisher = "";
 	m_ISBN = "";
 	m_price = 0.0;
+	m_pages = 0;
 	m_id = "";
 	m_isBorrowed = false;
 }
 
-Book::Book(string title, string author, string publisher, string ISBN, double price, string id)
+Book::Book(string title, string author, string publisher, string ISBN, double price, int pages, string id)
 {
-	m_title = title;
-	m_author = author;
-	m_publisher = publisher;
-	m_ISBN = ISBN;
-	m_price = price;
-	m_id = id;
+	m_title = "";
+	m_author = "";
+	m_publisher = "";
+	m_ISBN = "";
+	m_price = 0.0;
+	m_pages = 0;
+	m_id = "";
 	m_isBorrowed = false;
+	setTitle(title);
+	setAuthor(author);
+	setPublisher(publisher);
+	setISBN(ISBN);
+	setPrice(price);
+	setPages(pages);
+	setId(id);
 }
 
 string Book::getTitle()
@@ -48,6 +58,11 @@ double Book::getPrice()
 	return m_price;
 }
 
+int Book::getPages()
+{
+	return m_pages;
+}
+
 string Book::getId()
 {
 	return m_id;
@@ -58,39 +73,83 @@ bool Book::getIsBorrowed()
 	return m_isBorrowed;
 }
 
-void Book::setTitle(string title)
+bool Book::isValidISBN(string ISBN)
 {
+	if (ISBN.empty() || ISBN.length() > 8)
+	{
+		return false;
+	}
+	for (char c : ISBN)
+	{
+		if (c < '0' || c > '9')
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+bool Book::setTitle(string title)
+{
+	if (title.empty()) return false;
 	m_title = title;
+	return true;
 }
 
-void Book::setAuthor(string author)
+bool Book::setAuthor(string author)
 {
+	if (author.empty()) return false;
 	m_author = author;
+	return true;
 }
 
-void Book::setPublisher(string publisher)
+bool Book::setPublisher(string publisher)
 {
+	if (publisher.empty()) return false;
 	m_publisher = publisher;
+	return true;
 }
 
-void Book::setISBN(string ISBN)
+bool Book::setISBN(string ISBN)
 {
+	if (!isValidISBN(ISBN)) return false;
 	m_ISBN = ISBN;
+	return true;
 }
 
-void Book::setPrice(double price)
+bool Book::setPrice(double price)
 {
+	if (price < 0) return false;
 	m_price = price;
+	return true;
 }
 
-void Book::setId(string id)
+bool Book::setPages(int pages)
 {
+	if (pages <= 0) return false;
+	m_pages = pages;
+	return true;
+}
+
+bool Book::setId(string id)
+{
+	if (id.empty()) return false;
 	m_id = id;
+	return true;
 }
 
-void Book::setIsBorrowed(bool isBorrowed)
+bool Book::borrow()
 {
-	m_isBorrowed = isBorrowed;
+	if (m_isBorrowed) return false;
+	m_isBorrowed = true;
+	return true;
+}
+
+bool Book::returnBook()
+{
+	if (!m_isBorrowed) return false;
+	m_isBorrowed = false;
+	return true;
 }
 
 void Book::display()
@@ -100,6 +159,7 @@ void Book::display()
 	cout << "Publisher: " << m_publisher << endl;
 	cout << "ISBN: " << m_ISBN << endl;
 	cout << "Price: RMB" << m_price << endl;
+	cout << "Pages: " << m_pages << endl;
 	cout << "ID: " << m_id << endl;
 	if (m_isBorrowed)
 	{
