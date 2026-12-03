@@ -1,105 +1,22 @@
 #include "Student.h"
-#include <iostream>
+#include <iomanip>
+#include <ostream>
 
-using namespace std;
-
-Student::Student()
+Student::Student(const std::string& id, const std::string& name,
+	const std::string& department,
+	int maxBorrowCount)
+	: Borrower(id, name, department, maxBorrowCount)
 {
-	m_name = "";
-	m_id = "";
-	m_borrowedCount = 0;
-	for (int i = 0; i < MAX_BORROWED_BOOKS; ++i)
-	{
-		m_borrowedBooks[i] = nullptr;
-	}
 }
 
-Student::Student(string name, string id)
+std::string Student::getType() const
 {
-	m_name = "";
-	m_id = "";
-	m_borrowedCount = 0;
-	for (int i = 0; i < MAX_BORROWED_BOOKS; ++i)
-	{
-		m_borrowedBooks[i] = nullptr;
-	}
-	setName(name);
-	setId(id);
+	return "学生";
 }
 
-string Student::getName()
+void Student::save(std::ostream& output) const//虚函数
 {
-	return m_name;
-}
-
-string Student::getId()
-{
-	return m_id;
-}
-
-int Student::getBorrowedCount()
-{
-	return m_borrowedCount;
-}
-
-bool Student::setName(string name)
-{
-	if (name.empty()) return false;
-	m_name = name;
-	return true;
-}
-
-bool Student::setId(string id)
-{
-	if (id.empty()) return false;
-	m_id = id;
-	return true;
-}
-
-bool Student::borrowBook(Book& book)
-{
-	if (m_name.empty() || m_id.empty()) return false;
-	if (m_borrowedCount >= MAX_BORROWED_BOOKS) return false;
-	if (book.getIsBorrowed()) return false;
-
-	if (book.borrow())
-	{
-		m_borrowedBooks[m_borrowedCount] = &book;
-		++m_borrowedCount;
-		return true;
-	}
-	return false;
-}
-
-bool Student::returnBook(Book& book)
-{
-	int index = 0;
-
-	while (index < m_borrowedCount &&
-		   m_borrowedBooks[index] != &book)
-	{
-		++index;
-	}
-
-	if (index == m_borrowedCount || !book.returnBook())
-	{
-		return false;
-	}
-
-	for (int i = index + 1; i < m_borrowedCount; ++i)
-	{
-		m_borrowedBooks[i - 1] = m_borrowedBooks[i];
-	}
-
-	--m_borrowedCount;
-	m_borrowedBooks[m_borrowedCount] = nullptr;
-
-	return true;
-}
-
-void Student::display()
-{
-	cout << "Student ID: " << m_id << endl;
-	cout << "Student Name: " << m_name << endl;
-	cout << "Borrowed books: " << m_borrowedCount << endl;
+	output << "STUDENT " << std::quoted(Borrower::getId()) << ' '
+		<< std::quoted(Borrower::getName()) << ' ' << std::quoted(getDepartment()) << ' '
+		<< getMaxBorrowCount() << '\n';
 }
