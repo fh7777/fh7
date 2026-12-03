@@ -1,27 +1,13 @@
-#include "Book.h"
-#include <string>
-using namespace std;
-class Student
+#pragma once
+
+#include "Borrower.h"
+
+class Student : public Borrower
 {
-private:
-	string m_name;
-	string m_id;
-	static const int MAX_BORROWED_BOOKS = 5;
-	Book* m_borrowedBooks[MAX_BORROWED_BOOKS];
-	int m_borrowedCount;
-
 public:
-	Student();
-	Student(string name, string id);
+	Student(const std::string& id, const std::string& name, const std::string& department,
+		int maxBorrowCount);
 
-	string getName();
-	string getId();
-	int getBorrowedCount();
-
-	bool setName(string name);
-	bool setId(string id);
-
-	bool borrowBook(Book& book);
-	bool returnBook(Book& book);
-	void display();
+	std::string getType() const override;
+	void save(std::ostream& output) const override;
 };
