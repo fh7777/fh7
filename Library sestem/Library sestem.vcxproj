@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -139,13 +139,27 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Book.cpp" />
+    <ClCompile Include="Borrower.cpp" />
     <ClCompile Include="Library sestem.cpp" />
+    <ClCompile Include="Library.cpp" />
+    <ClCompile Include="ElectronicResource.cpp" />
+    <ClCompile Include="LibraryBook.cpp" />
+    <ClCompile Include="Magazine.cpp" />
+    <ClCompile Include="Resource.cpp" />
     <ClCompile Include="Student.cpp" />
+    <ClCompile Include="Teacher.cpp" />
+    <ClCompile Include="UserManager.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Book.h" />
+    <ClInclude Include="Borrower.h" />
+    <ClInclude Include="Library.h" />
+    <ClInclude Include="LibraryBook.h" />
+    <ClInclude Include="Magazine.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="ElectronicResource.h" />
     <ClInclude Include="Student.h" />
+    <ClInclude Include="Teacher.h" />
+    <ClInclude Include="UserManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
