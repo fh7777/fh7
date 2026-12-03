@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Borrower.h"
 #include "Resource.h"
@@ -18,9 +18,9 @@ private:
 
 	static const int MAX_BORROWERS = 1000;
 	static const int MAX_LOANS = 5000;
-	std::vector<std::unique_ptr<Resource>> m_resources;//×éºÏ Library ÓÃÈı¸ö vector ¶ÀÕ¼¹ÜÀíÈıÀàÊı¾İ¡£
+	std::vector<std::unique_ptr<Resource>> m_resources;//ç»„åˆ Library ç”¨ä¸‰ä¸ª vector ç‹¬å ç®¡ç†ä¸‰ç±»æ•°æ®ã€‚
 	std::vector<std::unique_ptr<Borrower>> m_borrowers;
-	std::vector<LoanRecord> m_loans;//ËùÓĞ½èÔÄ¼ÇÂ¼
+	std::vector<LoanRecord> m_loans;//æ‰€æœ‰å€Ÿé˜…è®°å½•
 
 	bool m_loadFailed = false; 
 

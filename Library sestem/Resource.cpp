@@ -1,4 +1,4 @@
-#include "Resource.h"
+﻿#include "Resource.h"
 
 Resource::Resource(const std::string& id, const std::string& title, int quantity)
 	: m_id(id), m_title(title), m_quantity(quantity), m_borrowedCount(0)

@@ -1,4 +1,4 @@
-#pragma once
+ï»¿#pragma once
 
 #include <string>
 #include <vector>
@@ -15,7 +15,7 @@ private:
 		std::string role;
 	};
 
-	std::vector<User> m_users;//×éºÏ
+	std::vector<User> m_users;//ç»„åˆ
 	std::string m_currentUsername;
 	std::string m_currentRole;
 	bool m_loaded = false;
@@ -24,7 +24,7 @@ private:
 	bool saveUsers() const;
 
 public:
-	bool registerAccount(Library& library);//ÒÀÀµ Library Àà£¬×¢²áÊ±´´½¨½èÔÄÈËµµ°¸
+	bool registerAccount(Library& library);//ä¾èµ– Library ç±»ï¼Œæ³¨å†Œæ—¶åˆ›å»ºå€Ÿé˜…äººæ¡£æ¡ˆ
 	bool login(const Library& library);
 	const std::string& currentRole() const;
 

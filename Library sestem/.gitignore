@@ -1,0 +1,26 @@
+# Visual Studio 生成与缓存
+.vs/
+.vscode/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+*.ipch
+*.aps
+*.ncb
+*.ilk
+*.pdb
+*.obj
+*.exe
+*.idb
+*.tlog
+*.lastbuildstate
+
+# 系统文件
+Thumbs.db
+desktop.ini
