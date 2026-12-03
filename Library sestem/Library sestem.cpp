@@ -1,68 +1,77 @@
-﻿#include "Book.h"
-#include "Student.h"
+﻿#include "Library.h"
+#include "UserManager.h"
 #include <iostream>
+#include <limits>
+#define NOMINMAX
+#include <windows.h>
 
 using namespace std;
 
 int main()
 {
-	Book book("C++程序设计", "张三", "清华大学出版社",
-		"12345678", 59.9, 328, "B001");
-	Book secondBook("数据结构", "李四", "人民邮电出版社",
-		"87654321", 49.9, 280, "B002");
-	Student student("王小明", "S001");
+	SetConsoleCP(936);
+	SetConsoleOutputCP(936);
 
-	if (Book::isValidISBN(book.getISBN()))
+	Library library;
+	UserManager userManager;
+	while (true)
 	{
-		cout << "ISBN验证：合法" << endl;
-	}
-	else
-	{
-		cout << "ISBN验证：不合法" << endl;
-	}
+		cout << endl << "===== 图书管理系统 =====" << endl
+			<< "1. 注册" << endl
+			<< "2. 登录" << endl
+			<< "0. 退出并保存" << endl
+			<< "请选择操作：";
 
-	if (!book.setISBN("123456789"))
-	{
-		cout << "修改ISBN失败：ISBN必须不超过8位且全为数字" << endl;
+		int choice;
+		if (!(cin >> choice))
+		{
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << "输入无效，请输入整数。" << endl;
+			continue;
+		}
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+		if (choice == 0)
+			break;
+		if (choice == 1)
+			userManager.registerAccount(library);
+		else if (choice == 2)
+		{
+			if (!userManager.login(library))
+			{
+				cout << "登录失败。" << endl;
+				continue;
+			}
+			while (true)
+			{
+				bool isAdministrator = userManager.currentRole() == "admin";
+				cout << endl << (isAdministrator ? "===== 管理员服务 =====" : "===== 用户服务 =====") << endl
+					<< (isAdministrator ? "1. 图书资源管理" : "1. 借阅与个人资料") << endl
+					<< "2. 修改登录密码" << endl
+					<< "0. 退出登录" << endl;
+				int accountChoice;
+				if (!(cin >> accountChoice))
+				{
+					cin.clear();
+					cin.ignore(numeric_limits<streamsize>::max(), '\n');
+					cout << "输入无效，请输入整数。" << endl;
+					continue;
+				}
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				if (accountChoice == 0)
+					break;
+				if (accountChoice == 1)
+					library.runConsole(isAdministrator, userManager.currentBorrowerId());//是不是管理员，当前是谁
+				else if (accountChoice == 2)
+					userManager.changePassword();
+				else
+					cout << "无效选项，请重新选择。" << endl;
+			}
+		}
+		else
+			cout << "无效选项，请重新选择。" << endl;
 	}
-
-	book.setPrice(69.9);
-	book.setPages(350);
-	book.borrow();
-
-	cout << "书名：" << book.getTitle() << endl;
-	cout << "价格：" << book.getPrice() << endl;
-	cout << "页数：" << book.getPages() << endl;
-	book.display();
-
-	if (student.borrowBook(book))
-	{
-		cout << "借阅《" << book.getTitle() << "》成功" << endl;
-	}
-	else
-	{
-		cout << "借阅《" << book.getTitle() << "》失败" << endl;
-	}
-
-	if (!student.borrowBook(book))
-	{
-		cout << "再次借阅《" << book.getTitle()
-			<< "》失败：图书已经被借出" << endl;
-	}
-
-	if (student.borrowBook(secondBook))
-	{
-		cout << "借阅《" << secondBook.getTitle() << "》成功" << endl;
-	}
-
-	student.display();
-
-	if (student.returnBook(book))
-	{
-		cout << "归还《" << book.getTitle() << "》成功" << endl;
-	}
-	cout << "归还后状态："
-		<< (book.getIsBorrowed() ? "已借出" : "可借") << endl;
 
 	return 0;
 }
